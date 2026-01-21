@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.cw.mapper.CwPostMapper">
+
+    <resultMap type="CwPost" id="CwPostResult">
+        <result property="id" column="id" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+        <result property="remark" column="remark" />
+        <result property="title" column="title" />
+        <result property="content" column="content" />
+        <result property="userId" column="user_id" />
+        <result property="categoryId" column="category_id" />
+    </resultMap>
+
+    <sql id="selectCwPostVo">
+        select
+            cp.id,
+            cp.create_by,
+            cp.create_time,
+            cp.update_by,
+            cp.update_time,
+            cp.remark,
+            cp.title,
+            cp.content,
+            cp.user_id,
+            cp.category_id
+        from cw_post cp
+    </sql>
+
+    <select id="selectCwPostList" parameterType="CwPost" resultMap="CwPostResult">
+        <include refid="selectCwPostVo"/>
+        <where>
+            <if test="title != null  and title != ''"> and cp.title = #{title}</if>
+            <if test="content != null  and content != ''"> and cp.content = #{content}</if>
+            <if test="userId != null "> and cp.user_id = #{userId}</if>
+            <if test="categoryId != null "> and cp.category_id = #{categoryId}</if>
+        </where>
+    </select>
+
+    <select id="selectCwPostById" parameterType="Long" resultMap="CwPostResult">
+        <include refid="selectCwPostVo"/>
+        where cp.id = #{id}
+    </select>
+
+    <insert id="insertCwPost" parameterType="CwPost" useGeneratedKeys="true" keyProperty="id">
+        insert into cw_post
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="title != null and title != ''">title,</if>
+            <if test="content != null and content != ''">content,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="categoryId != null">category_id,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="content != null and content != ''">#{content},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="categoryId != null">#{categoryId},</if>
+        </trim>
+    </insert>
+
+    <update id="updateCwPost" parameterType="CwPost">
+        update cw_post
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="content != null and content != ''">content = #{content},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+        </trim>
+        where cw_post.id = #{id}
+    </update>
+
+    <delete id="deleteCwPostById" parameterType="Long">
+        delete from cw_post where id = #{id}
+    </delete>
+
+    <delete id="deleteCwPostByIds" parameterType="String">
+        delete from cw_post where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.cw.mapper.CwPostCategoryMapper">
+
+    <resultMap type="CwPostCategory" id="CwPostCategoryResult">
+        <result property="id" column="id" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+        <result property="remark" column="remark" />
+        <result property="userId" column="user_id" />
+        <result property="name" column="name" />
+    </resultMap>
+
+    <sql id="selectCwPostCategoryVo">
+        select
+            cpc.id,
+            cpc.create_by,
+            cpc.create_time,
+            cpc.update_by,
+            cpc.update_time,
+            cpc.remark,
+            cpc.user_id,
+            cpc.name
+        from cw_post_category cpc
+    </sql>
+
+    <select id="selectCwPostCategoryList" parameterType="CwPostCategory" resultMap="CwPostCategoryResult">
+        <include refid="selectCwPostCategoryVo"/>
+        <where>
+            <if test="userId != null "> and cpc.user_id = #{userId}</if>
+            <if test="name != null  and name != ''"> and cpc.name like concat('%', #{name}, '%')</if>
+        </where>
+    </select>
+
+    <select id="selectCwPostCategoryById" parameterType="Long" resultMap="CwPostCategoryResult">
+        <include refid="selectCwPostCategoryVo"/>
+        where cpc.id = #{id}
+    </select>
+
+    <insert id="insertCwPostCategory" parameterType="CwPostCategory" useGeneratedKeys="true" keyProperty="id">
+        insert into cw_post_category
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="name != null and name != ''">name,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="name != null and name != ''">#{name},</if>
+        </trim>
+    </insert>
+
+    <update id="updateCwPostCategory" parameterType="CwPostCategory">
+        update cw_post_category
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="name != null and name != ''">name = #{name},</if>
+        </trim>
+        where cw_post_category.id = #{id}
+    </update>
+
+    <delete id="deleteCwPostCategoryById" parameterType="Long">
+        delete from cw_post_category where id = #{id}
+    </delete>
+
+    <delete id="deleteCwPostCategoryByIds" parameterType="String">
+        delete from cw_post_category where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
