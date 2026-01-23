@@ -42,16 +42,16 @@ public class SpeechSynthesizerDemo {
         }
     }
 
-    public SpeechSynthesizerDemo(String appKey, String accessKeyId, String accessKeySecret, String url) {
+    public SpeechSynthesizerDemo(String appKey, String accessKeyId, String accessKeySecret, String url) throws IOException {
         this.appKey = appKey;
         AccessToken accessToken = new AccessToken(accessKeyId, accessKeySecret);
 
 //            accessToken.apply();
-        System.out.println("get token: " + accessToken.getToken() + ", expire time: " + accessToken.getExpireTime());
+//        System.out.println("get token: " + accessToken.getToken() + ", expire time: " + accessToken.getExpireTime());
         if (url.isEmpty()) {
-            client = new NlsClient("000000");
+            client = new NlsClient("00");
         } else {
-            client = new NlsClient(url, "000000");
+            client = new NlsClient(url, "00");
         }
 
     }
@@ -178,9 +178,9 @@ public class SpeechSynthesizerDemo {
     }
 
     public static void main(String[] args) throws Exception {
-        String appKey = System.getenv().getOrDefault("NLS_APP_KEY", "000000");
-        String id = System.getenv().getOrDefault("ALIYUN_AK_ID", "000000");
-        String secret = System.getenv().getOrDefault("ALIYUN_AK_SECRET", "000000");
+        String appKey = System.getenv().getOrDefault("NLS_APP_KEY", "00");
+        String id = System.getenv().getOrDefault("ALIYUN_AK_ID", "00");
+        String secret = System.getenv().getOrDefault("ALIYUN_AK_SECRET", "00");
         String url = System.getenv().getOrDefault("NLS_GATEWAY_URL", "wss://nls-gateway-cn-shanghai.aliyuncs.com/ws/v1");
         SpeechSynthesizerDemo demo = new SpeechSynthesizerDemo(appKey, id, secret, url);
         demo.process();
