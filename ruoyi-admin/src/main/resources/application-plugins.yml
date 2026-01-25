@@ -37,5 +37,5 @@ netty:
       maxMessageSize: 65536
       bossThreads: 4
       workerThreads: 16
-      port: 5091
+      port: 5092
       enable: true

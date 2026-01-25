@@ -4,9 +4,9 @@ import lombok.Data;
 
 @Data
 public class VoiceModify {
-    private Float pitch = 0f;
-    private Float intensity = 0f;
-    private Float timbre = 0f;
+    private int pitch = 0;
+    private int intensity = 0;
+    private int timbre = 0;
     private String soundEffects = "spacious_echo";
 
 }

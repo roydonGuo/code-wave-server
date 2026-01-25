@@ -18,7 +18,7 @@ public class T2ARequest {
     // 构造函数、getter和setter方法
     public T2ARequest(String text) {
         this.text = text;
-        this.model = "speech-2.6-hd"; // 默认模型
+        this.model = "speech-2.8-hd"; // 默认模型
         this.languageBoost = "auto"; // 默认
         this.voiceSetting = new VoiceSetting();
         this.audioSetting = new AudioSetting();
