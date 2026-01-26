@@ -17,7 +17,7 @@ public class MiniMaxT2AExample {
 
     public static void main(String[] args) {
         // 1. 替换为你的API密钥（在MiniMax平台获取）
-        String apiKey = "sk-api--xu230xyusVU03nu049_VQtNp6hBYdybsdfyZTQ1cgzL-9CNmeZgj8iNiE290TS6INZd6TM3ST0dJhKYhtCtLHaTYkOYDJxa31dzYeaHIauksUBHM6REJUM";
+        String apiKey = "sk-api--xu230xyusVU03nu049_VQtNp6hBYdybsdfyZTQ1cgzL";
 
         // 2. 创建客户端
         MiniMaxT2AClient client = new MiniMaxT2AClient(apiKey);
